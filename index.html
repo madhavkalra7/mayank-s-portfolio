@@ -66,7 +66,35 @@ a{text-decoration:none}
 .badge .hit{position:absolute;left:160px;top:470px;width:262px;height:440px;pointer-events:auto;cursor:grab}
 
 .screen{position:absolute;left:272.8px;top:102.7px;width:894.4px;height:604.7px;border-radius:3px;background:#000;overflow:hidden;opacity:0;z-index:8}
-.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0}
+.screen .panel{position:absolute;inset:0;opacity:0;padding:40px 52px;background:radial-gradient(120% 100% at 0% 0%,#1d5a41 0%,#10362a 50%,#0a1f17 100%);color:#e9f3ee;font-family:'Inter Tight',sans-serif;overflow:hidden}
+.panel h3,.panel .sub{max-width:660px}
+.panel h3{font:400 60px/1 'Anton',Impact,sans-serif;color:#fff;margin-top:0;letter-spacing:.01em}
+.panel .sub{margin-top:8px;font-size:18px;font-weight:600;color:rgba(255,255,255,.72)}
+.panel .rule{border-top:1.5px dotted rgba(255,255,255,.28);margin:22px 0}
+.panel .lead{font-size:19px;line-height:1.5;font-weight:500;color:rgba(255,255,255,.9)}
+.panel .lead+.lead{margin-top:12px}
+.panel .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.panel .pill{padding:8px 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);font-size:14px;font-weight:700;letter-spacing:.06em}
+.panel .pill.on{background:#fff;color:#0f3a29;border-color:#fff}
+.panel.compact{padding:32px 46px}
+.panel.compact h3{font-size:42px;margin-top:0}
+.panel.compact .sub{font-size:15px;margin-top:4px}
+.panel.compact .rule{margin:14px 0 14px}
+.panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 30px}
+.panel .it b{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;color:#cfeee0;text-transform:uppercase}
+.panel .it span{display:block;font-size:12.5px;line-height:1.34;color:rgba(255,255,255,.82);margin-top:2px}
+.panel ul.big{list-style:none}
+.panel ul.big li{position:relative;font-size:22px;line-height:1.4;font-weight:500;padding:16px 0 16px 34px;border-bottom:1.5px dotted rgba(255,255,255,.2)}
+.panel ul.big li::before{content:'';position:absolute;left:4px;top:27px;width:12px;height:12px;border-radius:50%;background:#9fd8bf}
+.panel .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel .cardx{border:1.5px solid rgba(255,255,255,.25);border-radius:8px;padding:26px;background:rgba(255,255,255,.04)}
+.panel .cardx .y{font:400 56px/1 'Anton',Impact,sans-serif;color:#9fd8bf}
+.panel .cardx b{display:block;margin-top:14px;font-size:24px;font-weight:800;line-height:1.15;color:#fff}
+.panel .cardx span{display:block;margin-top:10px;font-size:15px;font-weight:600;color:rgba(255,255,255,.7)}
+.panel .chips{display:flex;flex-wrap:wrap;gap:10px}
+.panel .chip{padding:9px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.38);font-size:16px;font-weight:600}
+.panel .chip:nth-child(4n+1){background:#fff;color:#0f3a29;border-color:#fff}
+.panel .foot{position:absolute;left:52px;right:52px;bottom:34px;display:flex;justify-content:space-between;gap:20px;padding-top:16px;border-top:1.5px dotted rgba(255,255,255,.28);font-size:16px;font-weight:700;letter-spacing:.03em;color:#cfeee0}
 .screen::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 38%);pointer-events:none;z-index:3}
 .screen .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:2;pointer-events:none}
 .screen-hit{position:absolute;left:272.8px;top:102.7px;width:894.4px;height:604.7px;z-index:9;cursor:pointer;display:none}
@@ -124,7 +152,7 @@ a{text-decoration:none}
 .nav-case.next .c{background:#fff;color:var(--green-800)}
 .nav-case.next:hover .c{background:var(--mint)}
 .nav-case:hover .c{transform:scale(1.08)}
-.nav-case .l{font-weight:600;font-size:calc(var(--n)*15);line-height:1.05;text-align:center}
+.nav-case .l{font-weight:600;font-size:calc(var(--n)*15);line-height:1.05;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 
 .m-only{display:none}
 
@@ -198,31 +226,31 @@ a{text-decoration:none}
     <div class="badge pre" id="badge">
       <img id="badgeImg" alt="" decoding="async">
       <div class="card">
-        <h4>DESIGNER<br>CARD</h4>
+        <h4>MANAGER<br>CARD</h4>
         <div class="yr">2026</div>
-        <div class="role">ART DIRECTOR // DESIGNER</div>
+        <div class="role">RETAIL MANAGER // BUSINESS OPS</div>
         <div class="ph"></div>
-        <div class="row"><span>NAME</span><b>MAYANK</b></div>
-        <div class="row"><span>FOCUS</span><b>MOTION DESIGN</b></div>
-        <div class="row"><span>TG</span><b>@HALDOREN.MOTION</b></div>
-        <div class="row"><span>EMAIL</span><b>HI@HALDOREN.STUDIO</b></div>
+        <div class="row"><span>NAME</span><b>MAYANK KALRA</b></div>
+        <div class="row"><span>FOCUS</span><b>RETAIL OPERATIONS</b></div>
+        <div class="row"><span>PHONE</span><b>0414 270 240</b></div>
+        <div class="row"><span>EMAIL</span><b>mayank.kalra2001@gmail.com</b></div>
       </div>
       <div class="hit"></div>
     </div>
-    <div class="script pre" id="script">motion-design</div>
+    <div class="script pre" id="script">retail manager</div>
     <img class="caseplate" id="caseplate" alt="" decoding="async">
     <div class="screen" id="screen">
       <div class="flash" id="flash"></div>
     </div>
-    <div class="screen-hit" id="screenHit" aria-label="next case"></div>
+    <div class="screen-hit" id="screenHit" aria-label="next section"></div>
   </div>
 </div>
 
 <div class="ui" id="ui">
-  <button class="tag t1 pre" id="tStudio">my studio</button>
-  <button class="tag t2 pre" id="tPortfolio">portfolio</button>
-  <a class="tag t3 pre" href="#contacts">contacts</a>
-  <a class="tag t4 pre" href="#discuss">discuss a project</a>
+  <button class="tag t1 pre" id="tStudio">home</button>
+  <button class="tag t2 pre" id="tPortfolio">experience</button>
+  <a class="tag t3 pre" href="mailto:mayank.kalra2001@gmail.com">contact</a>
+  <a class="tag t4 pre" href="cv.pdf" download="Mayank-Kalra-CV.pdf">download cv</a>
 
   <button class="logo" id="logo">MAYANK</button>
 
@@ -234,14 +262,14 @@ a{text-decoration:none}
     </linearGradient></defs>
     <text x="10" y="210" textLength="1420" lengthAdjust="spacingAndGlyphs" fill="url(#wmg2)">MAYANK</text>
   </svg>
-  <div class="m-script m-only pre" id="mscript">motion-design</div>
+  <div class="m-script m-only pre" id="mscript">retail manager</div>
   <div class="m-badge m-only" id="mbadge"></div>
 
-  <div class="hint pre" id="hint"><i></i>scroll into the work</div>
+  <div class="hint pre" id="hint"><i></i>scroll into my experience</div>
 
   <div class="ticket" id="ticket">
     <i class="h h1"></i><i class="h h2"></i><i class="h h3"></i><i class="h h4"></i>
-    <h2 id="tTitle">VELL LOOKBOOK</h2>
+    <h2 id="tTitle">PROFILE</h2>
     <div class="rows" id="tRows"><div></div><div></div><div></div></div>
   </div>
 
@@ -251,13 +279,13 @@ a{text-decoration:none}
     <div class="num" id="dNum"></div>
   </div>
 
-  <button class="nav-case prev" id="bPrev" aria-label="previous case">
+  <button class="nav-case prev" id="bPrev" aria-label="previous section">
     <span class="c"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
-    <span class="l">previous <br>case</span>
+    <span class="l">previous <br>section</span>
   </button>
-  <button class="nav-case next" id="bNext" aria-label="next case">
+  <button class="nav-case next" id="bNext" aria-label="next section">
     <span class="c"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    <span class="l">next <br>case</span>
+    <span class="l">next <br>section</span>
   </button>
 </div>
 
@@ -266,7 +294,6 @@ a{text-decoration:none}
   /* ---------- assets ---------- */
   const HX = u => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=2048&q=85';
   const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
-  const R2 = 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/';
   const A = {
     plate: 'studio.webp',
     casePlate: HX(CF + 'hf_20261111_001031_4a7c3fd9-2168-4219-9736-096a17bbb0e2.png'),
@@ -274,12 +301,61 @@ a{text-decoration:none}
     badge: 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png') + '&w=1200&q=85',
   };
   const CASES = [
-    { v: R2 + 'vell-lookbook.mp4', title: 'VELL LOOKBOOK', rows: ['STUDIO VELL', 'E-COMMERCE', '2026'], key: '// vell lookbook',
-      text: '— a runway lookbook where every look steps forward on scroll and the cart follows along.' },
-    { v: R2 + 'vasari-vhs-hero.mp4', title: 'VASARI SHELF', rows: ['VASARI ARCHIVE', 'PORTFOLIO', '2026'], key: '// vasari shelf',
-      text: '— a director’s archive told as a shelf of tapes: pull one out and its story plays.' },
-    { v: R2 + 'living-portrait-hero.mp4', title: 'MINA PORTRAIT', rows: ['MINA 3D', 'PERSONAL SITE', '2025'], key: '// mina portrait',
-      text: '— a 3D creator’s homepage where the portrait follows your cursor and pulls faces.' }
+    { title: 'PROFILE', rows: ['MAYANK KALRA', 'RETAIL MANAGER', '7+ YEARS'], key: '// profile',
+      text: '— retail professional with over 7 years in fuel and convenience retail.',
+      html: `<h3>MAYANK KALRA</h3>
+        <div class="sub">Retail Manager | Business Operations</div>
+        <div class="rule"></div>
+        <p class="lead">Retail professional with over 7 years of experience in the fuel and convenience retail industry. Progressed from Console Operator at Metro West Ipswich into Retail Management, gaining experience across four Metro Petroleum locations: West Ipswich, Eagleby, Capalaba and Kuraby.</p>
+        <p class="lead">Experienced in daily store operations, team coordination, customer service, stock management, fuel reporting and maintaining store standards.</p>
+        <div class="pills"><span class="pill on">WEST IPSWICH</span><span class="pill">EAGLEBY</span><span class="pill">CAPALABA</span><span class="pill">KURABY</span></div>` },
+    { title: 'METRO', rows: ['METRO PETROLEUM', 'RETAIL MANAGER · QLD', '2019 – PRESENT'], key: '// metro petroleum',
+      text: '— from Console Operator at Metro West Ipswich to Retail Manager across four sites.',
+      cls: 'compact',
+      html: `<h3>METRO PETROLEUM</h3>
+        <div class="sub">Progressed from Console Operator at Metro West Ipswich into Retail Management, gaining experience across four locations: West Ipswich, Eagleby, Capalaba and Kuraby.</div>
+        <div class="rule"></div>
+        <div class="grid">
+          <div class="it"><b>Store Operations</b><span>Managing daily store activities, fuel operations and overall business performance.</span></div>
+          <div class="it"><b>Team Management</b><span>Staff supervision, rostering, shift coordination and employee support.</span></div>
+          <div class="it"><b>Customer Relations</b><span>Handling customer enquiries, complaints and service resolutions.</span></div>
+          <div class="it"><b>Technical Support</b><span>Coordinating with technical support teams to resolve equipment, POS and system issues.</span></div>
+          <div class="it"><b>Fuel Reporting</b><span>Preparing and submitting daily morning fuel control reports to Metro.</span></div>
+          <div class="it"><b>Stock &amp; Merchandising</b><span>Monitoring inventory, placing stock orders, dealing with sales representatives, identifying new products and tracking customer preferences.</span></div>
+          <div class="it"><b>Equipment Maintenance</b><span>Maintaining and regularly cleaning Mr Whippy, hot food ovens, slushy machines and coffee machines.</span></div>
+          <div class="it"><b>Lottery Operations</b><span>Managing Golden Casket Lotto services at the Kuraby location.</span></div>
+          <div class="it"><b>Store Presentation</b><span>Maintaining internal store standards, external presentation and forecourt cleanliness.</span></div>
+          <div class="it"><b>Audit &amp; Compliance</b><span>Maintaining audit-ready operations and consistently achieving 100% Metro Audit scores.</span></div>
+          <div class="it"><b>Cash Management</b><span>Handling transactions, cash reconciliation and register operations.</span></div>
+          <div class="it"><b>Promotions</b><span>Monitoring and implementing promotional campaigns and in-store marketing activities.</span></div>
+        </div>` },
+    { title: 'WORKSHOP', rows: ['AUTOMOTIVE WORKSHOP', 'MOTOR MECHANIC', 'APR 2023 – NOV 2024'], key: '// automotive workshop',
+      text: '— vehicle servicing, inspections, diagnostics and general mechanical repairs.',
+      html: `<h3>AUTOMOTIVE WORKSHOP</h3>
+        <div class="sub">Motor Mechanic</div>
+        <div class="rule"></div>
+        <ul class="big">
+          <li>Performed vehicle servicing, inspections and general mechanical repairs.</li>
+          <li>Diagnosed mechanical issues and assisted with vehicle maintenance.</li>
+          <li>Worked with automotive tools and equipment while maintaining workshop standards.</li>
+        </ul>` },
+    { title: 'EDUCATION', rows: ['BACHELOR OF ACCOUNTING', 'CERT III LIGHT VEHICLE', '2022'], key: '// education',
+      text: '— accounting degree and an automotive trade certificate, both completed in 2022.',
+      html: `<h3>QUALIFICATIONS</h3>
+        <div class="sub">Business foundations and hands-on trade skills</div>
+        <div class="rule"></div>
+        <div class="cards">
+          <div class="cardx"><div class="y">2022</div><b>Bachelor of Accounting</b><span>Completed – March 2022</span></div>
+          <div class="cardx"><div class="y">2022</div><b>Certificate III in Light Vehicle Automotive</b><span>Completed – December 2022</span></div>
+        </div>` },
+    { title: 'SKILLS', rows: ['13 CORE SKILLS', 'RETAIL · OPERATIONS', 'AUTOMOTIVE'], key: '// core skills',
+      text: '— from the shop floor to the workshop. Grab the full CV from the top right.',
+      html: `<h3>WHAT I BRING</h3>
+        <div class="rule"></div>
+        <div class="chips">
+          <span class="chip">Retail &amp; Store Management</span><span class="chip">Business Operations</span><span class="chip">Staff Management &amp; Coordination</span><span class="chip">Customer Service &amp; Complaint Resolution</span><span class="chip">Stock &amp; Inventory Management</span><span class="chip">Fuel Operations &amp; Reporting</span><span class="chip">Cash Handling &amp; Reconciliation</span><span class="chip">Technical Support Coordination</span><span class="chip">Equipment Maintenance</span><span class="chip">Sales &amp; Promotions</span><span class="chip">Store Presentation &amp; Compliance</span><span class="chip">Operational Problem Solving</span><span class="chip">Automotive Maintenance &amp; Repairs</span>
+        </div>
+        <div class="foot"><span>0414 270 240</span><span>mayank.kalra2001@gmail.com</span></div>` }
   ];
 
   /* ---------- refs ---------- */
@@ -313,18 +389,14 @@ a{text-decoration:none}
   mbadgeBox.appendChild(mbadge);
   const wms = [wm, mwm], scripts = [script, mscript], badges = [badge, mbadge];
 
-  // case videos
-  const vids = CASES.map((c, i) => {
-    const v = document.createElement('video');
-    v.crossOrigin = 'anonymous';
-    v.muted = true; v.loop = true; v.playsInline = true;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.preload = i === 0 ? 'auto' : 'metadata';
-    v.src = c.v;
-    screen.insertBefore(v, flash);
-    return v;
+  // laptop-screen panels (one per CV section)
+  const vids = CASES.map(c => {
+    const d = document.createElement('div');
+    d.className = 'panel' + (c.cls ? ' ' + c.cls : '');
+    d.innerHTML = c.html;
+    screen.insertBefore(d, flash);
+    return d;
   });
-  const preload = i => { const v = vids[i % vids.length]; if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } };
 
   /* ---------- animation helpers ---------- */
   const anim = (el, kf, o = {}) => el.animate(kf, Object.assign({ easing: EASE, fill: 'both' }, o, {
@@ -517,13 +589,6 @@ a{text-decoration:none}
     return Promise.all(ps);
   }
 
-  function playOnly(n) {
-    vids.forEach((v, i) => { if (i !== n) v.pause(); });
-    const v = vids[n];
-    try { v.currentTime = 0; } catch (e) {}
-    const p = v.play(); if (p) p.catch(() => {});
-  }
-
   const setBusy = b => { busy = b; body.classList.toggle('busy', b); };
 
   /* ---------- hero → laptop dive ---------- */
@@ -555,9 +620,7 @@ a{text-decoration:none}
     cur = 0;
     vids.forEach(clear);
     anim(vids[0], [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 700 });
-    playOnly(0);
     caseIn(0, true);
-    preload(1);
     setTimeout(() => { setBusy(false); frame.classList.remove('glide'); }, 700 * K);
   }
 
@@ -571,14 +634,11 @@ a{text-decoration:none}
       caseOut(),
       done(anim(old, [{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }))
     ]);
-    old.pause();
     anim(flash, [{ opacity: 0 }, { opacity: .35 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'none' });
     clear(vids[n]);
     anim(vids[n], [{ opacity: 0, transform: 'scale(1.04)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 500 });
     cur = n;
-    playOnly(n);
     caseIn(n, false);
-    preload(n + 1);
     setTimeout(() => setBusy(false), 520 * K);
   }
   const next = () => swapTo((cur + 1) % CASES.length);
@@ -589,7 +649,6 @@ a{text-decoration:none}
     if (busy || mode !== 'case') return;
     setBusy(true);
     caseOut();
-    vids.forEach(v => v.pause());
     clear(screen);
     done(anim(screen, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }))
       .then(() => { screen.style.opacity = 0; clear(screen); vids.forEach(v => { clear(v); }); });
@@ -659,7 +718,6 @@ a{text-decoration:none}
   $('tStudio').addEventListener('click', toHero);
   $('logo').addEventListener('click', toHero);
   $('tPortfolio').addEventListener('click', toCase);
-  document.querySelectorAll('a.tag').forEach(a => a.addEventListener('click', e => e.preventDefault()));
   bNext.addEventListener('click', next);
   bPrev.addEventListener('click', prev);
   screenHit.addEventListener('click', next);
