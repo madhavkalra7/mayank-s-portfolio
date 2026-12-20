@@ -34,11 +34,10 @@ a{text-decoration:none}
 .frame.m-fade{--m0:0px;--mt:190px;--mb:0px;--ms:140px}
 .frame.m-fade.m-case{--m0:48px;--mt:40px;--mb:70px;--ms:140px}
 
-.plate,.cut,.caseplate{position:absolute;left:0;width:1440px;height:956.25px;display:block;pointer-events:none;-webkit-user-drag:none}
+.plate,.cut{position:absolute;left:0;width:1440px;height:956.25px;display:block;pointer-events:none;-webkit-user-drag:none}
 .plate{top:-73.125px;--o:73.125px;--ob:73.125px}
-.cut{top:14px;left:320px;width:960px;height:auto;z-index:4}
-.caseplate{top:-105.47px;z-index:7;opacity:0;--o:105.47px;--ob:40.78px}
-.plate,.caseplate{
+.cut{top:14px;left:327px;width:740px;height:auto;z-index:4;transform-origin:50% 0}
+.plate{
   -webkit-mask-image:
     linear-gradient(180deg,transparent calc(var(--o,0px) + var(--m0)),rgba(0,0,0,.35) calc(var(--o,0px) + var(--m0) + var(--mt)*.37),#000 calc(var(--o,0px) + var(--m0) + var(--mt)),#000 calc(100% - var(--ob,0px) - var(--mb)),transparent calc(100% - var(--ob,0px))),
     linear-gradient(90deg,transparent 0,#000 var(--ms),#000 calc(100% - var(--ms)),transparent 100%);
@@ -65,7 +64,20 @@ a{text-decoration:none}
 .card .row b{font-weight:600}
 .badge .hit{position:absolute;left:160px;top:470px;width:262px;height:440px;pointer-events:auto;cursor:grab}
 
-.screen{position:absolute;left:272.8px;top:102.7px;width:894.4px;height:604.7px;border-radius:3px;background:#000;overflow:hidden;opacity:0;z-index:8}
+.laptop{position:absolute;left:720px;top:724px;width:0;height:0;z-index:5;pointer-events:none;transform-style:preserve-3d;transform-origin:0 0}
+.lid,.shell,.deck,.lip{position:absolute;left:-468px;width:936px}
+.lid,.shell{bottom:0;height:644px;border-radius:26px 26px 7px 7px;backface-visibility:hidden}
+.lid{background:linear-gradient(125deg,#343639,#080909 41%,#151619);box-shadow:inset 0 0 0 3px #979b9c,inset 0 0 0 6px #292b2d;transform:translateZ(2px)}
+.lid:before{content:'';position:absolute;top:8px;left:50%;width:6px;height:6px;border-radius:50%;background:#243540;box-shadow:0 0 0 2px #050506}
+.lid:after{content:'';position:absolute;inset:19px 21px 17px;background:linear-gradient(135deg,#363b40,#060708 65%);z-index:-1}
+.shell{transform:rotateY(180deg) translateZ(5px);background:linear-gradient(124deg,#dadfe1,#aeb4b9 35%,#798189 95%);box-shadow:inset 0 0 0 3px #ebefef,inset 0 -10px 12px #51575c}
+.deck{top:0;height:550px;transform-origin:50% 0;transform:rotateX(87.8deg);border-radius:8px 8px 24px 24px;background:linear-gradient(100deg,#7a8186,#e1e4e5 48%,#94999e);box-shadow:inset 0 0 0 4px #c3c6c9}
+.deck:before,.deck:after{content:'';position:absolute;border-radius:12px}
+.deck:before{inset:30px 48px 220px;background:repeating-linear-gradient(0deg,#aaa 0 5px,transparent 5px 50px),repeating-linear-gradient(90deg,#aaa 0 5px,#232427 5px 60px)}
+.deck:after{inset:347px 298px 16px;border:2px solid #888e91}
+.lip{height:16px;top:20px;transform:translateZ(549px);border-radius:0 0 26px 26px;background:linear-gradient(90deg,#757b81,#eceeef 6%,#a4a9ad 35%,#e2e5e7 75%,#808589);box-shadow:inset 0 -5px 5px #424649}
+.lip:after{content:'';position:absolute;left:40%;width:20%;height:6px;border-radius:0 0 10px 10px;background:#62676b}
+.screen{position:absolute;left:20.8px;top:22.7px;width:894.4px;height:604.7px;border-radius:3px;background:#000;overflow:hidden;opacity:0;z-index:8}
 .screen .panel{position:absolute;inset:0;opacity:0;padding:40px 52px;background:radial-gradient(120% 100% at 0% 0%,#1d5a41 0%,#10362a 50%,#0a1f17 100%);color:#e9f3ee;font-family:'Inter Tight',sans-serif;overflow:hidden}
 .panel h3,.panel .sub{max-width:660px}
 .panel h3{font:400 60px/1 'Anton',Impact,sans-serif;color:#fff;margin-top:0;letter-spacing:.01em}
@@ -238,9 +250,15 @@ a{text-decoration:none}
       <div class="hit"></div>
     </div>
     <div class="script pre" id="script">retail manager</div>
-    <img class="caseplate" id="caseplate" alt="" decoding="async">
-    <div class="screen" id="screen">
-      <div class="flash" id="flash"></div>
+    <div class="laptop" id="laptop">
+      <div class="shell"></div>
+      <div class="deck"></div>
+      <div class="lip"></div>
+      <div class="lid">
+        <div class="screen" id="screen">
+          <div class="flash" id="flash"></div>
+        </div>
+      </div>
     </div>
     <div class="screen-hit" id="screenHit" aria-label="next section"></div>
   </div>
@@ -292,12 +310,10 @@ a{text-decoration:none}
 <script>
 (() => {
   /* ---------- assets ---------- */
-  const HX = u => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=2048&q=85';
   const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
   const A = {
     plate: 'studio.webp',
-    casePlate: HX(CF + 'hf_20261111_001031_4a7c3fd9-2168-4219-9736-096a17bbb0e2.png'),
-    cut: 'mayank-formal.png',
+    cut: 'mayank-presenting.webp',
     badge: 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png') + '&w=1200&q=85',
   };
   const CASES = [
@@ -361,7 +377,7 @@ a{text-decoration:none}
   /* ---------- refs ---------- */
   const $ = id => document.getElementById(id);
   const root = document.documentElement, body = document.body;
-  const stage = $('stage'), frame = $('frame'), plate = $('plate'), cut = $('cut'), caseplate = $('caseplate');
+  const stage = $('stage'), frame = $('frame'), plate = $('plate'), cut = $('cut'), laptop = $('laptop');
   const screen = $('screen'), flash = $('flash'), screenHit = $('screenHit');
   const wm = $('wm'), script = $('script'), badge = $('badge'), hint = $('hint');
   const mwm = $('mwm'), mscript = $('mscript'), mbadgeBox = $('mbadge');
@@ -378,9 +394,8 @@ a{text-decoration:none}
   /* ---------- wire assets ---------- */
   plate.src = A.plate;
   cut.src = A.cut;
-  caseplate.src = A.casePlate;
   $('badgeImg').src = A.badge;
-  badge.querySelector('.ph').style.backgroundImage = 'url("' + A.cut + '")';
+  badge.querySelector('.ph').style.backgroundImage = 'url("mayank-formal.png")';
 
   // mobile badge = clone of the frame badge
   const mbadge = badge.cloneNode(true);
@@ -421,7 +436,7 @@ a{text-decoration:none}
         x = (W - 1440 * s) / 2;
       }
     } else {
-      if (m === 'hero') { s = Math.min(W / 650, 0.62 * H / 810); x = W / 2 - 805 * s; y = H - 790 * s; }
+      if (m === 'hero') { s = Math.min(W / 870, 0.62 * H / 810); x = W / 2 - 758 * s; y = H - 790 * s; }
       else {
         const navH = 0.022 * H + 42 + 22;
         const uiBottom = 62 + ticket.offsetHeight + 18 + Math.max(60, desc.offsetHeight) + 14;
@@ -437,9 +452,11 @@ a{text-decoration:none}
     const vl = Math.max(0, -p.x / p.s), vr = Math.min(1440, (W - p.x) / p.s), pad = 18 / p.s;
     wm.style.left = (vl + 0.6 * pad) + 'px';
     wm.style.width = (vr - vl - 1.2 * pad) + 'px';
-    badge.style.left = Math.min(986, vr - pad - 417) + 'px';
+    const badgeScale = Math.min(1, (vr - vl) / 1340);
+    badge.style.scale = badgeScale;
+    badge.style.left = Math.min(986, vr - pad - 288 - 129 * badgeScale) + 'px';
     const vb = Math.min(810, (H - p.y) / p.s);
-    badge.style.top = Math.min(-165, vb - 56 / p.s - 935) + 'px';
+    badge.style.top = Math.min(-165 * badgeScale, vb - 56 / p.s - 935 * badgeScale) + 'px';
     script.style.left = (vl + pad + 70) + 'px';
   }
 
@@ -455,10 +472,26 @@ a{text-decoration:none}
     stage.classList.toggle('m-case', m === 'case');
     frame.classList.toggle('d-fade', !mob);
     frame.classList.toggle('m-fade', mob);
-    if (!mob && m === 'hero') fitHero(p);
+    if (m === 'hero') {
+      if (!mob) fitHero(p);
+      // Keep the palm and hinge registered when the viewport crops the studio.
+      const size = mob ? 1 : Math.min(1, innerHeight / p.s / 600);
+      const shift = mob ? 0 : Math.min(0, (innerWidth / p.s - 1440) * .25);
+      cut.style.scale = size;
+      cut.style.translate = shift + 'px 0';
+      held = devicePose(697 + shift + 333 * size, 14 + 505 * size, .32 * size, -9, -124);
+      laptop.style.transform = held;
+    }
   }
 
-  addEventListener('resize', () => { frame.classList.remove('glide'); place(mode); });
+  // The origin of the device is its hinge. Keep the display and base together
+  // through the turn, then land on the existing screen hit area.
+  function devicePose(x, y, scale, pitch, yaw) {
+    return `translate(${x - 720}px,${y - 724}px) perspective(5200px) scale3d(${scale},${scale},${scale}) rotateX(${pitch}deg) rotateY(${yaw}deg)`;
+  }
+  let held;
+  const open = devicePose(720, 724, 1, 0, 0);
+  addEventListener('resize', () => { if (!busy) frame.classList.remove('glide'); place(frame.classList.contains('m-case') ? 'case' : 'hero'); });
   place('hero');
 
   /* ---------- entrance ---------- */
@@ -592,19 +625,45 @@ a{text-decoration:none}
   const setBusy = b => { busy = b; body.classList.toggle('busy', b); };
 
   /* ---------- hero → laptop dive ---------- */
+  async function flyLaptop(forward) {
+    const duration = 1650;
+    const timing = { duration, direction: forward ? 'normal' : 'reverse', fill: 'none',
+      easing: 'cubic-bezier(.42,0,.22,1)' };
+    frame.style.setProperty('--glide', duration * K + 'ms');
+    frame.classList.toggle('glide', !RM);
+    place(forward ? 'case' : 'hero');
+    laptop.style.transform = forward ? open : held;
+    cut.style.opacity = plate.style.opacity = forward ? '0' : '1';
+    if (RM) return;
+    const flight = anim(laptop, [
+      { transform: held },
+      { offset: .22, transform: devicePose(1020, 412, .36, -12, -108) },
+      { offset: .49, transform: devicePose(869, 505, .64, -8, -56) },
+      { offset: .8, transform: devicePose(733, 684, .94, -2, -8) },
+      { transform: open }
+    ], timing);
+    anim(cut, [
+      { transform: 'translateX(0)', opacity: 1, filter: 'blur(0)' },
+      { offset: .12, transform: 'translateX(-12px)', opacity: 1, filter: 'blur(0)' },
+      { offset: .55, transform: 'translateX(-910px)', opacity: 0, filter: 'blur(12px)' },
+      { transform: 'translateX(-910px)', opacity: 0, filter: 'blur(12px)' }
+    ], timing);
+    anim(plate, [
+      { transform: 'translateX(0)', opacity: 1 },
+      { offset: .65, transform: 'translateX(-490px)', opacity: 0 },
+      { transform: 'translateX(-490px)', opacity: 0 }
+    ], timing);
+    await done(flight);
+    frame.classList.remove('glide');
+  }
+
   async function toCase() {
     if (busy || mode !== 'hero') return;
     setBusy(true);
     heroOut();
     await wait(330);
 
-    frame.style.setProperty('--glide', '.5s');
-    frame.classList.add('glide');
-    place('case');
-    clear(caseplate);
-    await done(anim(caseplate, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, fill: 'forwards' }));
-    clear(caseplate);
-    caseplate.style.opacity = 1;
+    await flyLaptop(true);
     arriveCase();
   }
 
@@ -645,34 +704,22 @@ a{text-decoration:none}
   const prev = () => cur === 0 ? toHero() : swapTo(cur - 1);
 
   /* ---------- back to hero ---------- */
-  function toHero() {
+  async function toHero() {
     if (busy || mode !== 'case') return;
     setBusy(true);
     caseOut();
     clear(screen);
-    done(anim(screen, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }))
-      .then(() => { screen.style.opacity = 0; clear(screen); vids.forEach(v => { clear(v); }); });
+    await done(anim(screen, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }));
+    screen.style.opacity = 0;
+    clear(screen);
+    vids.forEach(clear);
 
     body.classList.remove('is-case');
     mode = 'hero';
-    frame.style.setProperty('--glide', '.9s');
-    frame.classList.add('glide');
-    place('hero');
-
     plate.style.visibility = '';
-    clear(cut); cut.style.opacity = '';
-    anim(cut, [{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 150 });
-
-    clear(caseplate);
-    done(anim(caseplate, [{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(12px)' }],
-      { duration: 800, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }))
-      .then(() => { if (mode === 'hero') { caseplate.style.opacity = 0; clear(caseplate); } });
-    clear(plate);
-    anim(plate, [{ transform: 'scale(1.12)', filter: 'blur(8px)' }, { transform: 'scale(1)', filter: 'blur(0)' }],
-      { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'none' });
-
-    setTimeout(heroIn, 250 * K);
-    setTimeout(() => { setBusy(false); frame.classList.remove('glide'); }, 1000 * K);
+    await flyLaptop(false);
+    heroIn();
+    setBusy(false);
   }
 
   /* ---------- input ---------- */
